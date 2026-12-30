@@ -61,7 +61,12 @@ footer { background:var(--navy); color:#c3cfee; padding:1.5rem var(--pad) 2.5rem
   .hero { grid-template-columns:1fr; height:auto; min-height:0; }
   .hero-text { gap:2.5rem; padding-bottom:2.5rem; }
   .hero img { height:auto; aspect-ratio:1/1.1; object-position:50% 12%; }
-  .video-row { grid-template-columns:repeat(3,70%); overflow-x:auto; margin-right:calc(var(--pad)*-1); padding-right:var(--pad); }
+  .videos-head { margin-bottom:1.25rem; }
+  .videos-head a { padding:.6rem 0; }
+  .video-row { grid-template-columns:repeat(3,72%); overflow-x:auto; margin:0 calc(var(--pad)*-1); padding:0 var(--pad); scroll-snap-type:x proximity; scroll-padding-left:var(--pad); }
+  .video-row a { scroll-snap-align:start; }
+  form .button { width:100%; }
   .about,.contact,form { grid-template-columns:1fr; }
 }
+@media (max-height:520px) and (min-width:761px) { .hero { min-height:27rem; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
