@@ -77,87 +77,13 @@ function onHit(button, action) {
 }
 onHit($("snare"), () => { snare(0.8); wave(1, "#ffb861"); punch(); });
 
-// The intro lands on the rhythm of a six stroke roll, then a soft pulse while the hero is on screen
+// A quick burst of waves on load, then a soft pulse while the hero is on screen
 if (!calm) {
   [600, 850, 975, 1100, 1225, 1350].forEach((t, i) => setTimeout(() => wave(i % 5 ? 0.4 : 0.9), t));
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
   setInterval(() => { if (visible && !document.hidden) wave(0.45); }, 4200);
 }
-
-/* Six stroke roll: the wide strokes last twice as long as the narrow ones */
-const HANDS = ["R", "L", "L", "R", "R", "L"], LENGTH = [2, 1, 1, 1, 1, 2];
-const cells = [...$("roll").children], says = $("play-status");
-let step = 0, count = 0, timers = [];
-const accent = (i) => i === 0 || i === 5;
-
-function mark() {
-  cells.forEach((cell, i) => {
-    cell.classList.toggle("on", i < step);
-    cell.classList.toggle("next", i === step);
-  });
-}
-function press(side) {
-  const pad = document.querySelector(`.pad[data-hand="${side}"]`);
-  pad.classList.add("down");
-  setTimeout(() => pad.classList.remove("down"), 90);
-}
-function stopDemo() { timers.forEach(clearTimeout); timers = []; }
-
-function strike(side) {
-  if (timers.length) { stopDemo(); step = 0; }
-  if (step === 6) step = 0;
-  press(side);
-  if (HANDS[step] === side) {
-    snare(accent(step) ? 0.95 : 0.4);
-    step++;
-    if (step === 6) {
-      count++;
-      says.textContent = count === 1 ? "That's a six stroke roll. Now do it again, faster." : `${count} in the books. Keep going.`;
-    } else if (step === 1) says.textContent = "Now left, left.";
-    else if (step === 3) says.textContent = "Right, right.";
-    else if (step === 5) says.textContent = "Finish with a hard left.";
-  } else {
-    snare(0.25);
-    step = side === "R" ? 1 : 0;
-    says.textContent = step ? "Wrong hand, so that counts as your first right. Now left, left." : "Wrong hand. Start again with your right.";
-  }
-  mark();
-}
-document.querySelectorAll(".pad").forEach((pad) => onHit(pad, () => strike(pad.dataset.hand)));
-
-let playInView = false;
-new IntersectionObserver(([e]) => { playInView = e.isIntersecting; }, { threshold: 0.3 }).observe($("play"));
-addEventListener("keydown", (e) => {
-  if (!playInView || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target.closest("input,select,textarea")) return;
-  const side = { f: "L", j: "R" }[e.key.toLowerCase()];
-  if (side) strike(side);
-});
-
-document.querySelectorAll(".listen").forEach((button) => button.addEventListener("click", () => {
-  stopDemo();
-  step = 0;
-  mark();
-  says.textContent = "Listen, then try it.";
-  const unit = Number(button.dataset.unit);
-  let at = 0;
-  HANDS.forEach((side, i) => {
-    timers.push(setTimeout(() => {
-      snare(accent(i) ? 0.95 : 0.4);
-      press(side);
-      step = i + 1;
-      mark();
-    }, at));
-    at += LENGTH[i] * unit;
-  });
-  timers.push(setTimeout(() => {
-    timers = [];
-    step = 0;
-    mark();
-    says.textContent = "Your turn. Start with your right hand.";
-  }, at + 500));
-}));
-mark();
 
 /* Watch videos without leaving the page */
 const player = $("player"), screenBox = player.querySelector("div");
