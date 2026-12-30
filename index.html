@@ -16,20 +16,24 @@
 <a class="skip" href="#contact">Skip to the contact form</a>
 
 <figure class="verse">
-  <blockquote>For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</blockquote>
+  <blockquote><span style="--i:0">For</span> <span style="--i:1">God</span> <span style="--i:2">so</span> <span style="--i:3">loved</span> <span style="--i:4">the</span> <span style="--i:5">world,</span> <span style="--i:6">that</span> <span style="--i:7">he</span> <span style="--i:8">gave</span> <span style="--i:9">his</span> <span style="--i:10">only</span> <span style="--i:11">begotten</span> <span style="--i:12">Son,</span> <span style="--i:13">that</span> <span style="--i:14">whosoever</span> <span style="--i:15">believeth</span> <span style="--i:16">in</span> <span style="--i:17">him</span> <span style="--i:18">should</span> <span style="--i:19">not</span> <span style="--i:20">perish,</span> <span style="--i:21">but</span> <span style="--i:22">have</span> <span style="--i:23">everlasting</span> <span style="--i:24">life.</span></blockquote>
   <figcaption>John 3:16</figcaption>
 </figure>
 
-<header class="hero">
+<header class="hero" id="top">
+  <div class="stage">
+    <img id="stage-photo" src="images/brayden-snare.jpg" width="1100" height="1650" fetchpriority="high" alt="Brayden playing a green snare drum on a dark stage, behind a row of candles">
+  </div>
+  <canvas id="waves" aria-hidden="true"></canvas>
   <div class="hero-text">
     <p class="name">Brayden Robertson</p>
     <div>
-      <h1>Drum lessons in Chapel&nbsp;Hill, Tennessee</h1>
+      <h1><span class="word" id="word-r">Drum</span> <span class="word" id="word-l">lessons</span> <span class="place">in Chapel&nbsp;Hill, Tennessee</span></h1>
       <p class="lead">Learn from a working drummer. Tell Brayden where you are with the drums and what you want to play.</p>
       <a class="button" href="#contact">Ask about lessons</a>
     </div>
   </div>
-  <img src="images/brayden-snare.jpg" width="1100" height="1650" alt="Brayden playing a green snare drum on a dark stage, behind a row of candles">
+  <button class="snare" id="snare" type="button"><span>Tap the drum</span></button>
 </header>
 
 <main>
@@ -49,21 +53,42 @@
     </div>
   </section>
 
+  <section class="play" id="play">
+    <div class="play-head">
+      <h2>Try the six stroke roll</h2>
+      <p>Follow the letters: R is your right hand, L is your left. Hit the two big ones harder.</p>
+    </div>
+    <ol class="roll" id="roll" aria-label="Sticking pattern: right, left, left, right, right, left">
+      <li class="accent">R</li><li>L</li><li>L</li><li>R</li><li>R</li><li class="accent">L</li>
+    </ol>
+    <div class="pads">
+      <button type="button" class="pad" data-hand="L"><b>Left</b><span>F key</span></button>
+      <button type="button" class="pad" data-hand="R"><b>Right</b><span>J key</span></button>
+    </div>
+    <div class="play-foot">
+      <p id="play-status" role="status">Start with your right hand.</p>
+      <div>
+        <button type="button" class="listen" data-unit="230">Hear it slow</button>
+        <button type="button" class="listen" data-unit="95">Hear it fast</button>
+      </div>
+    </div>
+  </section>
+
   <section class="videos">
     <div class="videos-head">
       <h2>Watch him play</h2>
       <a href="https://www.youtube.com/channel/UCsIobfMuyIONGH2SSmmnLDQ" target="_blank" rel="noopener">See all videos on YouTube</a>
     </div>
     <div class="video-row">
-      <a href="https://www.youtube.com/shorts/dSwa-hZEb-w" target="_blank" rel="noopener">
+      <a data-video="dSwa-hZEb-w" href="https://www.youtube.com/shorts/dSwa-hZEb-w" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/dSwa-hZEb-w/oardefault.jpg" width="1080" height="1920" loading="lazy" alt="">
         <span>The six stroke roll</span>
       </a>
-      <a href="https://www.youtube.com/shorts/relL0sIbX2A" target="_blank" rel="noopener">
+      <a data-video="relL0sIbX2A" href="https://www.youtube.com/shorts/relL0sIbX2A" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/relL0sIbX2A/oardefault.jpg" width="1080" height="1920" loading="lazy" alt="">
         <span>Building hand speed</span>
       </a>
-      <a href="https://www.youtube.com/shorts/-D04jf7nZ50" target="_blank" rel="noopener">
+      <a data-video="-D04jf7nZ50" href="https://www.youtube.com/shorts/-D04jf7nZ50" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/-D04jf7nZ50/oardefault.jpg" width="1080" height="1920" loading="lazy" alt="">
         <span>A Travis Barker stick trick</span>
       </a>
@@ -127,6 +152,11 @@
 </main>
 
 <footer>Brayden Robertson, Chapel Hill, Tennessee</footer>
+<dialog id="player" aria-label="Video">
+  <button type="button" class="button">Close</button>
+  <div></div>
+</dialog>
+<script src="drums.js"></script>
 <script src="form.js"></script>
 </body>
 </html>
