@@ -1,41 +1,7 @@
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
 
-/* Snare sound, made in the browser. Only ever plays after a tap or key press. */
-let audio, noise;
-function snare(volume = 0.7) {
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return;
-  if (!audio) {
-    audio = new Ctx();
-    noise = audio.createBuffer(1, audio.sampleRate * 0.25, audio.sampleRate);
-    const d = noise.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  }
-  if (audio.state === "suspended") audio.resume();
-  const t = audio.currentTime;
-  const env = (peak, length) => {
-    const g = audio.createGain();
-    g.gain.setValueAtTime(peak, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + length);
-    g.connect(audio.destination);
-    return g;
-  };
-  const wires = audio.createBufferSource();
-  wires.buffer = noise;
-  const high = audio.createBiquadFilter();
-  high.type = "highpass";
-  high.frequency.value = 1400;
-  wires.connect(high).connect(env(volume * 0.55, 0.17));
-  wires.start(t);
-  const head = audio.createOscillator();
-  head.type = "triangle";
-  head.frequency.setValueAtTime(260, t);
-  head.frequency.exponentialRampToValueAtTime(165, t + 0.07);
-  head.connect(env(volume * 0.6, 0.12));
-  head.start(t);
-  head.stop(t + 0.15);
-}
+const snare = (volume) => Drums.play("snare", volume);
 
 /* Waves that spread from the snare in the photo */
 const hero = $("top"), photo = $("stage-photo"), canvas = $("waves"), ctx = canvas.getContext("2d");
